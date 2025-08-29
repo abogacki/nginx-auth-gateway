@@ -16,7 +16,6 @@ app.use(cookieParser());
  *         description: Health check failed
  */
 app.get("/health", (req, res) => {
-  console.log("Hello hello");
   res.send("Hello hello");
 });
 
@@ -34,7 +33,6 @@ const TOKEN = "1234567890";
  *         description: Unauthorized
  */
 app.get("/me", (req, res) => {
-  console.log("Hello");
   if (req.cookies[TOKEN_COOKIE_NAME] === TOKEN) {
     res.send("Hello me");
   } else {
@@ -43,11 +41,9 @@ app.get("/me", (req, res) => {
 });
 
 app.get("/openapi.json", (req, res) => {
-  console.log("openapi.json");
   res.json(specs);
 });
 
 app.listen(process.env.PORT, () => {
-  console.log(process.env.PORT);
   console.log(`Server is running on port ${process.env.PORT}`);
 });

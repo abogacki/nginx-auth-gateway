@@ -22,7 +22,6 @@ app.use(
 app.get("/spec/:service", async (req, res) => {
   try {
     const url = `http://${req.params.service}/openapi.json`;
-    console.log({ url });
     const response = await fetch(url);
 
     if (!response.ok) {

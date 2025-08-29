@@ -50,10 +50,6 @@ app.use(cookieParser());
  *         description: Invalid credentials
  */
 app.post("/login", (req, res) => {
-  console.log("------ login -----");
-  console.log("------ login -----");
-  console.log("------ login -----");
-  console.log("------ login -----");
   // Your login logic
   res.cookie(COOKIE_NAME, TOKEN, {
     httpOnly: true,

@@ -64,10 +64,11 @@ docker-compose up
 
 ### Load Balancer (Port 80)
 
+- **Public entry point**: Only the load balancer is exposed to the outside world
 - Routes requests to appropriate services based on path
 - Handles authentication verification for protected routes
 
-### Auth Service (Port 4000-4001)
+### Auth Service (Internal)
 
 - POST `/auth/login` - User login
 - GET `/auth/verify` - Verify authentication token
@@ -75,13 +76,13 @@ docker-compose up
 - GET `/auth/health` - Health check
 - GET `/auth/openapi.json` - OpenAPI specification
 
-### Users Service (Port 3000-3001)
+### Users Service (Internal)
 
 - GET `/users/me` - Get current user information (protected route)
 - GET `/users/health` - Health check
 - GET `/users/openapi.json` - OpenAPI specification
 
-### Swagger UI (Port 8081)
+### Swagger UI (Internal)
 
 - `/docs/` - API documentation for all services
 - GET `/docs/spec/:service` - Get OpenAPI spec for a specific service
