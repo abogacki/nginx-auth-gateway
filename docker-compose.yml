@@ -1,0 +1,54 @@
+services:
+  load-balancer:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./load-balancer/nginx.conf:/etc/nginx/nginx.conf
+      - ./load-balancer/data:/data
+    depends_on:
+      - users-service
+      - auth-service
+      - swagger-ui-service
+
+  users-service:
+    image: node:20-alpine
+    deploy:
+      mode: replicated
+      replicas: 2
+    ports:
+      - 3000-3001:3000
+    volumes:
+      - ./users-service:/app
+    working_dir: /app
+    command: npm run dev
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+
+  auth-service:
+    image: node:20-alpine
+    deploy:
+      mode: replicated
+      replicas: 1
+    ports:
+      - 4000-4001:4000 # 4000-4005 is a range of external ports, 4000 is the internal port of the server
+    volumes:
+      - ./auth:/app
+    working_dir: /app
+    command: npm run dev
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+
+  swagger-ui-service:
+    image: node:20-alpine
+    ports:
+      - 8081:8081
+    volumes:
+      - ./swagger:/app
+    working_dir: /app
+    command: npm run dev
+    environment:
+      - NODE_ENV=development
+      - PORT=8081
